@@ -1,0 +1,14 @@
+{
+  "name": "next-gen-streaming-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @ngsp/web",
+    "dev:api": "npm run start:dev -w @ngsp/api",
+    "typecheck": "npm run typecheck -w @ngsp/web && npm run typecheck -w @ngsp/api"
+  }
+}

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-1: #06080f;
+  --bg-2: #11172a;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.18);
+  --text-main: #f5f7ff;
+  --text-muted: #a4afcf;
+  --accent: #7be495;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(123, 228, 149, 0.22), transparent 36%),
+    radial-gradient(circle at 75% 25%, rgba(90, 132, 255, 0.2), transparent 40%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2));
+  color: var(--text-main);
+  font-family: "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 100vw;
+}
+
+img,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(20px);
+  border-radius: 22px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}

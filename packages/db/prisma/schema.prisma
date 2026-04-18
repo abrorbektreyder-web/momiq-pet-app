@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PetType {
+  cat
+  dog
+  bird
+}
+
+enum OrderStatus {
+  pending
+  confirmed
+  on_the_way
+  delivered
+  cancelled
+}
+
+enum SubscriptionInterval {
+  two_weeks
+  one_month
+}
+
+model User {
+  id          String   @id @default(cuid())
+  phone       String   @unique
+  name        String?
+  mainPet     PetType  @default(cat)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orders        Order[]
+  subscriptions Subscription[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  petType     PetType
+  price       Int
+  stock       Int      @default(0)
+  imageUrl    String
+  weight      String
+  description String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems OrderItem[]
+
+  @@index([petType, category])
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  userId       String
+  petType      PetType
+  totalPrice   Int
+  deliveryFee  Int         @default(0)
+  finalPrice   Int
+  status       OrderStatus @default(pending)
+  address      String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items      OrderItem[]
+
+  @@index([userId, createdAt])
+  @@index([petType, status])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  qty       Int
+  unitPrice Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Subscription {
+  id            String               @id @default(cuid())
+  userId        String
+  petType       PetType              @default(cat)
+  interval      SubscriptionInterval
+  nextOrderDate DateTime
+  isActive      Boolean              @default(true)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
